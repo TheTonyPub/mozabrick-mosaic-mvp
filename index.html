@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Локальный генератор трёхцветной фотомозаики">
+    <title>Мозаика из фишек</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Локальный генератор</p>
+        <h1>Превратите фотографию в мозаику</h1>
+        <p class="lede">Чёрные, серые и белые фишки. Изображение обрабатывается только в вашем браузере.</p>
+      </header>
+
+      <section class="workspace" aria-labelledby="controls-title">
+        <div class="controls-card">
+          <h2 id="controls-title">Настройка</h2>
+
+          <label class="upload-zone" for="photoInput">
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <span class="upload-title">Загрузить фотографию</span>
+            <span class="upload-hint">PNG, JPEG или WebP</span>
+            <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+
+          <p id="photoStatus" class="status" role="status" aria-live="polite">Фотография ещё не выбрана</p>
+
+          <fieldset id="gridFieldset" disabled>
+            <legend>Сетка</legend>
+            <div class="grid-inputs">
+              <label>
+                <span>Ширина</span>
+                <input id="gridWidth" type="number" min="1" step="1" inputmode="numeric">
+              </label>
+              <span class="multiply" aria-hidden="true">×</span>
+              <label>
+                <span>Высота</span>
+                <input id="gridHeight" type="number" min="1" step="1" inputmode="numeric">
+              </label>
+            </div>
+            <p id="gridRecommendation" class="recommendation"></p>
+          </fieldset>
+
+          <div id="errorPanel" class="error-panel" role="alert" hidden></div>
+
+          <div class="actions">
+            <button id="generateButton" class="button button-primary" type="button" disabled>Сгенерировать</button>
+            <button id="recalculateButton" class="button button-secondary" type="button" disabled>Пересчитать</button>
+            <button id="downloadButton" class="button button-secondary" type="button" disabled>Скачать</button>
+          </div>
+
+          <p class="privacy-note"><span aria-hidden="true">●</span> Файл никуда не отправляется</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">Результат</p>
+              <h2>Превью мозаики</h2>
+            </div>
+            <span id="seedBadge" class="seed-badge" hidden></span>
+          </div>
+
+          <div id="previewEmpty" class="preview-empty">
+            <div class="empty-mark" aria-hidden="true">▦</div>
+            <p>Загрузите фотографию и нажмите «Сгенерировать»</p>
+          </div>
+          <div id="previewFrame" class="preview-frame" hidden>
+            <canvas id="mosaicCanvas" aria-label="Сгенерированная мозаика"></canvas>
+          </div>
+
+          <dl id="inventoryStats" class="inventory-stats" hidden>
+            <div class="stat stat-black">
+              <dt>Чёрные</dt>
+              <dd><strong data-count="black">—</strong><span data-percent="black">—</span></dd>
+            </div>
+            <div class="stat stat-gray">
+              <dt>Серые</dt>
+              <dd><strong data-count="gray">—</strong><span data-percent="gray">—</span></dd>
+            </div>
+            <div class="stat stat-white">
+              <dt>Белые</dt>
+              <dd><strong data-count="white">—</strong><span data-percent="white">—</span></dd>
+            </div>
+            <div class="stat stat-grid">
+              <dt>Сетка</dt>
+              <dd><strong id="gridStat">—</strong><span id="totalStat">—</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

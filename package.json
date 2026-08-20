@@ -1,0 +1,13 @@
+{
+  "name": "mozabrick-mosaic-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node --test --test-name-pattern=benchmark"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

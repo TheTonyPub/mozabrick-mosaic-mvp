@@ -1,0 +1,101 @@
+schema: spec-driven
+
+context: |
+  Product: lightweight local MVP that converts an uploaded photo into a mosaic
+  made from physical black, white, and gray chips.
+
+  Primary user flow:
+  1. Open the site at http://localhost:9281.
+  2. Upload an image using a simple file picker.
+  3. See a processed mosaic preview and chip usage counts.
+  4. Recalculate the mosaic if the preview is unsatisfactory.
+  5. Download the resulting mosaic image.
+
+  Inventory constraints:
+  - Available chips: 10000 black, 10000 white, and 10000 gray.
+  - A result must never use more than 10000 chips of any color.
+  - A valid final result should use at least 8000 chips of every color (80% of
+    each color's inventory), therefore it uses between 24000 and 30000 chips total.
+  - The preview must expose the exact count and utilization percentage for each
+    color so the user can verify that the result is physically buildable.
+
+  Image-processing goals:
+  - Preserve recognizable image structure while mapping pixels/cells to exactly
+    three output colors: black, white, and neutral gray.
+  - Use color/tone smoothing or dithering to avoid harsh, low-quality banding.
+  - Enforce inventory limits as part of quantization, not as a cosmetic check
+    after rendering.
+  - Treat output quality and inventory utilization as competing objectives and
+    make that tradeoff explicit in the design.
+  - Recalculation must produce a meaningfully different valid candidate, for
+    example by changing a documented seed or quantization/dithering strategy.
+
+  Recommended MVP architecture:
+  - Frontend-only static web application using semantic HTML, modern CSS, and
+    vanilla JavaScript with the Canvas API; avoid a framework and backend unless
+    a proposal demonstrates a concrete need.
+  - Perform image processing locally in the browser. Do not upload user images
+    to an external service.
+  - Package static assets in a small nginx-based Docker image.
+  - The documented local workflow must build an image and run one container that
+    publishes the application on host port 9281.
+  - Prefer no runtime dependencies, no database, and no persistent storage.
+
+  UX and quality expectations:
+  - The interface is a single responsive page with clear upload, recalculate,
+    and download actions.
+  - Disable actions that are not yet applicable and show actionable errors for
+    unsupported or unreadable files.
+  - Keep processing responsive for ordinary phone and camera photos; downsample
+    before expensive per-cell processing and avoid retaining unnecessary image
+    buffers.
+  - Preserve the source aspect ratio unless a future specification explicitly
+    defines cropping behavior.
+  - Generated output must contain only the three supported chip colors and be
+    downloadable without server-side processing.
+
+  Security and privacy:
+  - Process files locally and do not transmit their content.
+  - Validate file type and dimensions before decoding or processing.
+  - Do not evaluate uploaded metadata or user-controlled content as HTML or code.
+
+  Open product decisions that a change proposal/spec must resolve:
+  - Mosaic grid dimensions and whether the total chip count is fixed or selected
+    automatically within the valid 24000-30000 range.
+  - Exact RGB/print values for black, white, and gray physical chips.
+  - Whether recalculation changes a seed, offers quality presets, or both.
+  - Download format and contents: preview PNG only, numbered assembly guide,
+    cell grid, legend, or a combination.
+  - Accepted source formats and maximum input dimensions/file size.
+
+rules:
+  proposal:
+    - Keep the MVP scope frontend-only unless a backend need is justified.
+    - Include explicit Goals, Non-goals, Assumptions, and Open questions.
+    - State how the change preserves privacy and the localhost Docker workflow.
+  specs:
+    - Write requirements in testable language and include concrete scenarios.
+    - Define validity using both lower and upper per-color inventory bounds.
+    - Cover upload, preview, recalculation, download, errors, and chip-count display.
+    - Resolve or explicitly defer every relevant open product decision from context.
+    - Separate visual-quality expectations from hard inventory constraints.
+  design:
+    - Document the grid-sizing, quantization, smoothing/dithering, and constrained allocation algorithms.
+    - Explain how recalculation yields a different result while remaining reproducible and valid.
+    - Include performance limits, browser compatibility, and failure behavior.
+    - Justify any dependency or architectural layer added beyond static HTML, CSS, JavaScript, and nginx.
+  tasks:
+    - Order work so the image-processing algorithm can be tested independently from the UI.
+    - Include automated tests for inventory bounds, determinism, image dimensions, and download output.
+    - Include Docker image build and localhost:9281 smoke-test tasks.
+    - Keep tasks small, independently verifiable, and phrased as concrete outcomes.
+
+operations:
+  apply:
+    guidance:
+      - Do not add a backend, database, analytics, tracking, or external image service without an approved spec change.
+      - Verify that uploaded images remain local to the browser.
+      - Report the chip counts produced by algorithm tests and the Docker smoke-test result.
+  archive:
+    guidance:
+      - Confirm all acceptance scenarios and the localhost:9281 Docker workflow before archiving.

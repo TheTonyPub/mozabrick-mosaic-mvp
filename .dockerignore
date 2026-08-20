@@ -1,0 +1,8 @@
+.git
+.agents
+.codex
+node_modules
+openspec
+test
+npm-debug.log
+README.md
